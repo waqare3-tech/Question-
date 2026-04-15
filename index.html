@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+  <title>Munaza Sehar Arzoo • Will You Marry Me? 💖</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      user-select: none; /* smoother tap experience */
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 30% 10%, #ffb7c5, #ff7a9e, #e64b6e);
+      background-attachment: fixed;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', 'Poppins', 'Quicksand', system-ui, -apple-system, 'Dancing Script', cursive;
+      overflow-x: hidden;
+      position: relative;
+      padding: 1rem;
+    }
+
+    /* floating hearts canvas (dreamy background) */
+    .heart-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* main romantic glassmorphism card */
+    .proposal-container {
+      position: relative;
+      z-index: 20;
+      background: rgba(255, 245, 240, 0.28);
+      backdrop-filter: blur(16px);
+      border-radius: 80px;
+      padding: 2rem 2rem;
+      box-shadow: 0 40px 70px rgba(0, 0, 0, 0.3), 0 0 0 2px rgba(255, 220, 210, 0.7);
+      text-align: center;
+      max-width: 92vw;
+      width: 680px;
+      transition: all 0.4s ease;
+      animation: gentleGlow 3.5s infinite alternate;
+    }
+
+    @keyframes gentleGlow {
+      0% {
+        box-shadow: 0 35px 55px rgba(0, 0, 0, 0.25), 0 0 0 2px rgba(255, 210, 200, 0.7);
+      }
+      100% {
+        box-shadow: 0 45px 75px rgba(200, 50, 80, 0.5), 0 0 0 4px rgba(255, 235, 220, 0.9);
+      }
+    }
+
+    /* elegant name & proposal text */
+    .romantic-text {
+      font-size: clamp(2.4rem, 9vw, 3.8rem);
+      font-weight: 800;
+      color: #fff9f0;
+      text-shadow: 0 8px 20px #a1304e, 0 2px 5px rgba(0,0,0,0.2);
+      letter-spacing: -0.01em;
+      margin-bottom: 0.5rem;
+      font-family: 'Dancing Script', 'Segoe UI', cursive;
+    }
+    
+    .beloved-name {
+      font-size: clamp(1.8rem, 6vw, 2.6rem);
+      font-weight: 600;
+      background: linear-gradient(135deg, #fff3e0, #ffe0c0);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      text-shadow: none;
+      margin-bottom: 1.2rem;
+      letter-spacing: 1px;
+      font-family: 'Segoe UI', 'Poppins', sans-serif;
+    }
+    /* fallback */
+    .beloved-name {
+      color: #fff0dd;
+      text-shadow: 0 2px 8px #b13e60;
+    }
+
+    /* caring message container */
+    .caring-message {
+      background: rgba(255, 235, 220, 0.35);
+      backdrop-filter: blur(8px);
+      border-radius: 60px;
+      padding: 0.9rem 1rem;
+      margin: 1rem 0 1.5rem 0;
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: #fff5ea;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+      border: 1px solid rgba(255,215,190,0.8);
+      line-height: 1.45;
+    }
+
+    /* button group */
+    .button-group {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin-top: 0.5rem;
+      position: relative;
+    }
+
+    /* base button style */
+    .btn {
+      border: none;
+      font-size: 1.7rem;
+      font-weight: bold;
+      padding: 0.85rem 2rem;
+      min-width: 160px;
+      border-radius: 100px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s;
+      font-family: inherit;
+      letter-spacing: 1px;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.25);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    /* YES button - passionate & stable */
+    .btn-yes {
+      background: linear-gradient(125deg, #ff3b5c, #dc1e40);
+      color: white;
+      border: 2px solid #ffcfdf;
+      transition: all 0.25s;
+    }
+
+    .btn-yes:hover {
+      transform: scale(1.07);
+      background: linear-gradient(125deg, #ff5e7c, #ff2a50);
+      box-shadow: 0 20px 35px rgba(200, 30, 60, 0.6);
+    }
+
+    .btn-yes:active {
+      transform: scale(0.97);
+    }
+
+    /* NO button - playful moving */
+    .btn-no {
+      background: linear-gradient(125deg, #7a638f, #533e6e);
+      color: #ffece0;
+      border: 2px solid #f5cfcf;
+      position: relative;
+      transition: left 0.2s cubic-bezier(0.2, 0.9, 0.5, 1.2), top 0.2s cubic-bezier(0.2, 0.9, 0.5, 1.2);
+      cursor: pointer;
+      z-index: 100;
+    }
+
+    /* romantic reply after YES */
+    .happy-message {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: #fff5ea;
+      background: rgba(210, 55, 85, 0.75);
+      backdrop-filter: blur(18px);
+      padding: 1.8rem;
+      border-radius: 70px;
+      margin-top: 1rem;
+      text-align: center;
+      animation: fadeInLove 0.8s cubic-bezier(0.34, 1.2, 0.64, 1);
+      box-shadow: 0 25px 40px rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 235, 210, 0.9);
+      line-height: 1.5;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @keyframes fadeInLove {
+      0% {
+        opacity: 0;
+        transform: scale(0.85) translateY(30px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    /* responsive for mobile screens */
+    @media (max-width: 580px) {
+      .proposal-container {
+        padding: 1.5rem 1rem;
+        border-radius: 56px;
+      }
+      .btn {
+        font-size: 1.3rem;
+        padding: 0.7rem 1.2rem;
+        min-width: 130px;
+      }
+      .button-group {
+        gap: 1rem;
+      }
+      .happy-message {
+        font-size: 1.35rem;
+        padding: 1.2rem;
+      }
+      .caring-message {
+        font-size: 1rem;
+        padding: 0.7rem;
+      }
+      .romantic-text {
+        margin-bottom: 0.2rem;
+      }
+    }
+
+    /* floating heart animations (DOM based) */
+    .floating-heart {
+      position: fixed;
+      pointer-events: none;
+      font-size: 1.8rem;
+      opacity: 0.85;
+      animation: floatHeartRomantic linear forwards;
+      z-index: 18;
+      filter: drop-shadow(0 4px 10px rgba(0,0,0,0.2));
+    }
+
+    @keyframes floatHeartRomantic {
+      0% {
+        transform: translateY(0) rotate(0deg) scale(0.6);
+        opacity: 0.9;
+      }
+      100% {
+        transform: translateY(-130vh) rotate(25deg) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    /* music status & control */
+    .music-note {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: rgba(0,0,0,0.45);
+      backdrop-filter: blur(12px);
+      padding: 6px 14px;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      color: #fff0e0;
+      font-family: monospace;
+      z-index: 30;
+      pointer-events: none;
+      letter-spacing: 0.5px;
+    }
+    .audio-control {
+      position: fixed;
+      bottom: 18px;
+      left: 18px;
+      background: rgba(255,225,210,0.9);
+      backdrop-filter: blur(12px);
+      border: none;
+      border-radius: 40px;
+      padding: 8px 16px;
+      font-size: 0.85rem;
+      font-weight: bold;
+      color: #b13e5c;
+      cursor: pointer;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.2s;
+      font-family: inherit;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+    }
+    .audio-control:active {
+      transform: scale(0.96);
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="heartCanvas" class="heart-canvas"></canvas>
+
+<div class="proposal-container" id="proposalCard">
+  <div class="romantic-text" id="mainQuestion">
+    Will you marry me? 💍
+  </div>
+  <div class="beloved-name" id="nameTag">
+    Munaza Sehar Arzoo ✨
+  </div>
+  
+  <!-- caring & affectionate message -->
+  <div class="caring-message" id="caringMsg">
+    🌹 My dearest Munaza, every heartbeat whispers your name. 
+    Your smile is my sunrise, and your love is my home. 
+    I promise to cherish, protect, and adore you forever. 🌹
+  </div>
+  
+  <div class="button-group" id="buttonGroup">
+    <button class="btn btn-yes" id="yesButton">Yes ❤️</button>
+    <button class="btn btn-no" id="noButton">No 😜</button>
+  </div>
+  
+  <div id="messageContainer" class="hidden"></div>
+</div>
+
+<!-- music status & manual helper -->
+<div class="music-note" id="musicStatus">🎵 Romantic Melody 🎶</div>
+<button class="audio-control" id="audioControlBtn">🎧 Play Music</button>
+
+<script>
+  (function() {
+    // ----- DOM elements -----
+    const yesBtn = document.getElementById('yesButton');
+    const noBtn = document.getElementById('noButton');
+    const buttonGroup = document.getElementById('buttonGroup');
+    const messageContainer = document.getElementById('messageContainer');
+    const proposalCard = document.getElementById('proposalCard');
+    const audioControlBtn = document.getElementById('audioControlBtn');
+    const musicStatusSpan = document.getElementById('musicStatus');
+    
+    // ---------- CUSTOM ROMANTIC MUSIC (AUTOPLAY) ----------
+    // Using the provided MP3 from the URL
+    const audio = new Audio();
+    audio.src = 'https://n.f-a-k.workers.dev/aud-20260415-wa0021.mp3';
+    audio.loop = true;
+    audio.volume = 0.5;
+    audio.preload = 'auto';
+    
+    let musicPlaying = false;
+    let autoplayAttempted = false;
+    
+    // Function to start music with graceful error handling
+    function startMusic() {
+      if (musicPlaying) return;
+      audio.play().then(() => {
+        musicPlaying = true;
+        musicStatusSpan.innerHTML = '🎵 Our special melody 💖';
+        audioControlBtn.innerHTML = '🎵 Music On';
+      }).catch(err => {
+        console.log("Autoplay blocked, waiting for gesture");
+        musicStatusSpan.innerHTML = '💗 Tap to feel the music 💗';
+        audioControlBtn.innerHTML = '🎶 Play Romantic';
+      });
+    }
+    
+    // attempt autoplay on page load (modern browsers may block, but we try)
+    function attemptAutoPlay() {
+      if (!autoplayAttempted) {
+        autoplayAttempted = true;
+        audio.play().then(() => {
+          musicPlaying = true;
+          musicStatusSpan.innerHTML = '🎵 Our special melody 💖';
+          audioControlBtn.innerHTML = '🎵 Music On';
+        }).catch(() => {
+          musicStatusSpan.innerHTML = '💕 Touch anywhere for music 💕';
+        });
+      }
+    }
+    
+    // user interaction unlocks music if autoplay blocked (romantic & caring)
+    const unlockMusicOnInteraction = () => {
+      if (!musicPlaying) {
+        audio.play().then(() => {
+          musicPlaying = true;
+          musicStatusSpan.innerHTML = '🎵 Our special melody 💖';
+          audioControlBtn.innerHTML = '🎵 Music On';
+        }).catch(e => console.warn);
+      }
+      document.removeEventListener('click', unlockMusicOnInteraction);
+      document.removeEventListener('touchstart', unlockMusicOnInteraction);
+    };
+    
+    // manual music button
+    audioControlBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (musicPlaying) {
+        audio.pause();
+        musicPlaying = false;
+        musicStatusSpan.innerHTML = '🔇 Music paused';
+        audioControlBtn.innerHTML = '🎧 Play Music';
+      } else {
+        audio.play().then(() => {
+          musicPlaying = true;
+          musicStatusSpan.innerHTML = '🎵 Our special melody 💖';
+          audioControlBtn.innerHTML = '🎵 Music On';
+        }).catch(() => {
+          musicStatusSpan.innerHTML = '💞 Please tap again';
+        });
+      }
+    });
+    
+    // on load: try autoplay and add global unlocker
+    window.addEventListener('load', () => {
+      attemptAutoPlay();
+      setTimeout(() => {
+        if (!musicPlaying) {
+          document.addEventListener('click', unlockMusicOnInteraction);
+          document.addEventListener('touchstart', unlockMusicOnInteraction);
+        }
+      }, 500);
+    });
+    
+    // ---------- FLOATING HEARTS BACKGROUND (canvas + extra love) ----------
+    const canvas = document.getElementById('heartCanvas');
+    let ctx = canvas.getContext('2d');
+    let heartsArray = [];
+    let animFrame = null;
+    
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    
+    function initBackgroundHearts() {
+      const count = 85;
+      for (let i = 0; i < count; i++) {
+        heartsArray.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          size: Math.random() * 20 + 8,
+          opacity: Math.random() * 0.5 + 0.2,
+          speedY: Math.random() * 0.65 + 0.2,
+          speedX: (Math.random() - 0.5) * 0.3,
+        });
+      }
+    }
+    
+    function drawHeart(ctx, x, y, size, opacity) {
+      ctx.save();
+      ctx.beginPath();
+      const topCurve = size * 0.3;
+      ctx.moveTo(x, y + topCurve);
+      ctx.bezierCurveTo(x, y, x - size / 2, y, x - size / 2, y + topCurve);
+      ctx.bezierCurveTo(x - size / 2, y + size * 0.6, x, y + size, x, y + size);
+      ctx.bezierCurveTo(x, y + size, x + size / 2, y + size * 0.6, x + size / 2, y + topCurve);
+      ctx.bezierCurveTo(x + size / 2, y, x, y, x, y + topCurve);
+      ctx.closePath();
+      ctx.fillStyle = `rgba(255, 110, 145, ${opacity})`;
+      ctx.fill();
+      ctx.restore();
+    }
+    
+    function animateCanvasHearts() {
+      if (!ctx) return;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let h of heartsArray) {
+        drawHeart(ctx, h.x, h.y, h.size, h.opacity);
+        h.y += h.speedY;
+        h.x += h.speedX;
+        if (h.y > canvas.height + 70) h.y = -50;
+        if (h.x > canvas.width + 60) h.x = -40;
+        if (h.x < -60) h.x = canvas.width + 40;
+      }
+      animFrame = requestAnimationFrame(animateCanvasHearts);
+    }
+    
+    // dynamic floating hearts (extra romantic)
+    function createFloatingHeart() {
+      const heartDiv = document.createElement('div');
+      const heartSymbols = ['❤️', '💖', '💗', '💘', '💝', '💕', '💞', '❣️', '💓', '💟'];
+      heartDiv.innerHTML = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+      heartDiv.classList.add('floating-heart');
+      heartDiv.style.left = Math.random() * window.innerWidth + 'px';
+      heartDiv.style.bottom = '-25px';
+      heartDiv.style.fontSize = Math.random() * 32 + 18 + 'px';
+      heartDiv.style.opacity = Math.random() * 0.8 + 0.4;
+      const duration = Math.random() * 6 + 5;
+      heartDiv.style.animation = `floatHeartRomantic ${duration}s ease-out forwards`;
+      document.body.appendChild(heartDiv);
+      setTimeout(() => heartDiv.remove(), duration * 1000);
+    }
+    
+    let heartInterval = null;
+    function startExtraHearts() {
+      if (heartInterval) clearInterval(heartInterval);
+      heartInterval = setInterval(() => {
+        if (document.hasFocus()) createFloatingHeart();
+      }, 700);
+    }
+    
+    // ---------- NO BUTTON: tricky & playful movement (hover, click, touch) ----------
+    let noBtnFixedMode = false;
+    
+    function getRandomViewportPosition(btnElement) {
+      const rect = btnElement.getBoundingClientRect();
+      const width = rect.width;
+      const height = rect.height;
+      const margin = 22;
+      const maxLeft = window.innerWidth - width - margin;
+      const maxTop = window.innerHeight - height - margin;
+      const minLeft = margin;
+      const minTop = margin;
+      let left = Math.random() * (maxLeft - minLeft) + minLeft;
+      let top = Math.random() * (maxTop - minTop) + minTop;
+      return { left, top };
+    }
+    
+    function repositionNoButtonRandom() {
+      if (!noBtn || noBtn.classList.contains('hidden')) return;
+      if (!noBtnFixedMode) {
+        const originalRect = noBtn.getBoundingClientRect();
+        noBtn.style.position = 'fixed';
+        noBtn.style.left = originalRect.left + 'px';
+        noBtn.style.top = originalRect.top + 'px';
+        noBtn.style.margin = '0';
+        noBtn.style.width = originalRect.width + 'px';
+        noBtn.style.zIndex = '200';
+        noBtnFixedMode = true;
+      }
+      const { left, top } = getRandomViewportPosition(noBtn);
+      noBtn.style.left = left + 'px';
+      noBtn.style.top = top + 'px';
+      // tiny playful bounce
+      noBtn.style.transform = 'scale(0.96)';
+      setTimeout(() => { if(noBtn) noBtn.style.transform = ''; }, 130);
+    }
+    
+    function handleNoMove(e) {
+      if (noBtn && !noBtn.classList.contains('hidden')) {
+        e.preventDefault();
+        repositionNoButtonRandom();
+      }
+    }
+    function handleNoClick(e) {
+      if (noBtn && !noBtn.classList.contains('hidden')) {
+        e.preventDefault();
+        repositionNoButtonRandom();
+      }
+      return false;
+    }
+    function handleNoTouch(e) {
+      if (noBtn && !noBtn.classList.contains('hidden')) {
+        e.preventDefault();
+        repositionNoButtonRandom();
+      }
+    }
+    
+    function attachNoEvents() {
+      if (!noBtn) return;
+      noBtn.addEventListener('mouseenter', handleNoMove);
+      noBtn.addEventListener('click', handleNoClick);
+      noBtn.addEventListener('touchstart', handleNoTouch, { passive: false });
+    }
+    
+    // keep no button inside view on resize/orientation change
+    window.addEventListener('resize', () => {
+      if (noBtn && noBtnFixedMode && !noBtn.classList.contains('hidden')) {
+        const newPos = getRandomViewportPosition(noBtn);
+        noBtn.style.left = newPos.left + 'px';
+        noBtn.style.top = newPos.top + 'px';
+      }
+      resizeCanvas();
+    });
+    
+    // ---------- YES BUTTON: magical celebration with loving messages ----------
+    function showCelebrationMessage() {
+      // Hide buttons
+      yesBtn.classList.add('hidden');
+      noBtn.classList.add('hidden');
+      buttonGroup.classList.add('hidden');
+      // Romantic & caring reply for Munaza Sehar Arzoo
+      messageContainer.classList.remove('hidden');
+      messageContainer.innerHTML = `
+        <div class="happy-message">
+          💖 KOJIII! 💖<br>
+          My dearest Munaza Sehar Arzoo, you've made my entire universe shine! ✨<br>
+          I promise to love, cherish, and hold your hand through every sunrise and sunset.<br>
+          🌹 You are my heart, my home, my forever. I love you beyond words! 🌹<br>
+          <span style="font-size: 1.4rem; display: inline-block; margin-top: 14px;">💍 Forever yours, today & always 💍</span>
+        </div>
+      `;
+      // burst of hearts
+      for (let i = 0; i < 55; i++) {
+        setTimeout(() => createFloatingHeart(), i * 55);
+      }
+      // ensure music is playing romantically
+      if (!musicPlaying) {
+        audio.play().then(() => {
+          musicPlaying = true;
+          musicStatusSpan.innerHTML = '🎵 Eternal love melody 💖';
+          audioControlBtn.innerHTML = '🎵 Music On';
+        }).catch(() => {});
+      } else {
+        audio.volume = 0.65;
+        setTimeout(() => { if(audio) audio.volume = 0.5; }, 5000);
+      }
+      // remove no button events
+      if (noBtn) {
+        noBtn.removeEventListener('mouseenter', handleNoMove);
+        noBtn.removeEventListener('click', handleNoClick);
+        noBtn.removeEventListener('touchstart', handleNoTouch);
+      }
+      proposalCard.style.backdropFilter = 'blur(20px)';
+      proposalCard.style.background = 'rgba(255, 235, 220, 0.4)';
+    }
+    
+    yesBtn.addEventListener('click', showCelebrationMessage);
+    
+    // ---------- INIT ALL ----------
+    window.addEventListener('load', () => {
+      resizeCanvas();
+      initBackgroundHearts();
+      animateCanvasHearts();
+      startExtraHearts();
+      attachNoEvents();
+      
+      // extra insurance for no button not going offscreen
+      setInterval(() => {
+        if (noBtn && noBtnFixedMode && !noBtn.classList.contains('hidden')) {
+          const rect = noBtn.getBoundingClientRect();
+          const isOff = rect.right > window.innerWidth + 15 || rect.left < -15 || rect.bottom > window.innerHeight + 15 || rect.top < -15;
+          if (isOff) {
+            const newPos = getRandomViewportPosition(noBtn);
+            noBtn.style.left = newPos.left + 'px';
+            noBtn.style.top = newPos.top + 'px';
+          }
+        }
+      }, 1000);
+    });
+    
+    window.addEventListener('beforeunload', () => {
+      if (animFrame) cancelAnimationFrame(animFrame);
+      if (heartInterval) clearInterval(heartInterval);
+      audio.pause();
+      audio.src = '';
+    });
+  })();
+</script>
+</body>
+</html>
